@@ -5,6 +5,8 @@ import com.jorge.georgej14.application.port.output.UserRepositoryPort;
 import com.jorge.georgej14.infrastructure.adapter.ouput.jpa.entity.UserEntity;
 import com.jorge.georgej14.infrastructure.adapter.ouput.jpa.mapper.UserMapper;
 import com.jorge.georgej14.infrastructure.adapter.ouput.jpa.repository.UserRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
 import java.util.List;
 import java.util.Optional;
@@ -55,5 +57,12 @@ public class UserRepositoryAdapter implements UserRepositoryPort {
     @Override
     public Optional<UserModel> getUserById(Long id) {
         return userRepository.findById(id).map(userMapper::toModel);
+    }
+
+    @Override
+    public Page<UserModel> getListPageUser(Pageable pageable) {
+        Page<UserEntity> entityPage = userRepository.listPageUser(pageable);
+        return entityPage.map(userMapper::toModel);
+
     }
 }
