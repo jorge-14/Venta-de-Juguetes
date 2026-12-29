@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: Venta de juguetes
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/DouGe
+    driver-class-name: org.postgresql.Driver
+    username: jorge
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 3600000
+  issuer: mi-aplicacion
+  audience: mi-aplicacion-clientes
